@@ -1,48 +1,39 @@
-# eco-education-workflow-engine
+# ECO-SYS Education Workflow Engine
 
-A state-machine workflow engine with explicit transitions and immutable execution records.
+A dependency-free state machine for education enrollment, approval, and assessment. Explicit transitions prevent out-of-order decisions; a course assessment can open only after approval and all referenced prerequisite workflows have passed.
 
-## Domain
+## Run locally
 
-This repository implements a concrete education operations design around learners and activity records.
+Requires Node.js 20 or newer.
 
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
-
-```powershell
+```sh
 npm ci
+npm test
+npm run lint
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /learners`
-- `POST /learners`
+The JSON API listens on `http://127.0.0.1:4173`. Set `PORT` to change the port and `ECO_DATA_DIR` to select the local state directory.
+
+## API
+
+- `GET /health` — service status.
+- `GET /workflows` — list enrollment workflows.
+- `POST /workflows` — create a workflow with `id`, `learnerId`, `courseId`, and optional existing workflow IDs in `dependencies`.
+- `POST /workflows/{id}/transitions` — transition using one of `submit-enrollment`, `approve`, `reject`, `open-assessment`, `submit-assessment`, `pass-assessment`, or `fail-assessment`.
 
 Example:
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/learners
+```sh
+curl -X POST http://127.0.0.1:4173/workflows \
+  -H 'content-type: application/json' \
+  -d '{"id":"learner-7-bio","learnerId":"learner-7","courseId":"biology-101"}'
+curl -X POST http://127.0.0.1:4173/workflows/learner-7-bio/transitions \
+  -H 'content-type: application/json' \
+  -d '{"action":"submit-enrollment"}'
 ```
 
-## Tests
+## Model and boundaries
 
-```powershell
-npm ci
-npm test
-npm run check
-```
-
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [the architecture guide](docs/architecture.md) for the transition graph and dependency gate. State and timestamped history are atomically persisted as JSON. This is a single-process starter, not a production queue or student information system; identity, concurrent distributed writes, and external LMS integrations are out of scope.
