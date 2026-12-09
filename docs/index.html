@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Education workflow state transitions with enrollment, approvals, assessments, and prerequisite gates.">
+  <title>ECO-SYS Education Workflow Engine</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf2f8;background:#10121c;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;line-height:1.6;background:radial-gradient(ellipse at 10% 5%,#382d5c 0,transparent 34rem),#10121c}
+    main{width:min(1060px,calc(100% - 40px));margin:auto;padding:64px 0 48px}.eyebrow{color:#bea8ff;text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700}
+    h1{max-width:780px;margin:12px 0;font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.05em}.intro{max-width:720px;color:#c5c2d2;font-size:1.15rem}
+    .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:36px 0}.step{padding:10px 14px;border:1px solid #554777;border-radius:10px;background:#1a1927;color:#e5ddff}.arrow{color:#a397c8}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{padding:21px;border:1px solid #37344b;border-radius:16px;background:#1a1928}.card h2{margin:0 0 7px;font-size:1.1rem;color:#c4afff}.card p{margin:0;color:#c2c0cc}
+    section{margin-top:42px}section h2{font-size:1.5rem}code{color:#d1beff;background:#282238;padding:.15rem .35rem;border-radius:5px}
+    a{color:#d0bbff}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{display:inline-block;padding:10px 15px;border:1px solid #a68be9;border-radius:8px;text-decoration:none;font-weight:700}.button.primary{color:#1b1430;background:#c8b3ff}
+    footer{margin-top:54px;padding-top:18px;border-top:1px solid #38334b;color:#aaa6bb;font-size:.9rem}
+  </style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">ECO-SYS · Education operations</span>
+  <h1>Every decision has a gate.</h1>
+  <p class="intro">A focused workflow engine for enrollment submission, approval, and course assessment. Explicit transitions capture the operational sequence, while prerequisite dependencies keep assessments closed until the learner has completed the required work.</p>
+  <div class="flow" aria-label="Workflow sequence"><span class="step">Enrollment</span><span class="arrow">→</span><span class="step">Approval</span><span class="arrow">→</span><span class="step">Prerequisite gate</span><span class="arrow">→</span><span class="step">Assessment</span></div>
+  <div class="grid">
+    <article class="card"><h2>Guarded transitions</h2><p>Only named actions are accepted. Approval requires a submitted enrollment; assessment requires approval.</p></article>
+    <article class="card"><h2>Dependency gates</h2><p>Every declared prerequisite must pass before a dependent course assessment opens.</p></article>
+    <article class="card"><h2>Auditable history</h2><p>Successful transitions append an action, resulting state, and timestamp to the workflow record.</p></article>
+  </div>
+  <section><h2>How to try it</h2><p>Start the Node service, create an enrollment at <code>POST /workflows</code>, then send named actions to <code>POST /workflows/{id}/transitions</code>. Invalid ordering and missing prerequisites return a validation error rather than mutating state.</p>
+    <div class="actions"><a class="button primary" href="https://github.com/simoouahbiGHALINOA/eco-education-workflow-engine">View source on GitHub</a><a class="button" href="architecture.md">Read the architecture guide</a></div>
+  </section>
+  <footer>Standalone demonstration with local, single-process JSON persistence. Identity, institutional integrations, and distributed workflow execution are out of scope.</footer>
+</main>
+</body>
+</html>
