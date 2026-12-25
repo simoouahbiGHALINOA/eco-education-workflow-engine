@@ -1,39 +1,133 @@
-# ECO-SYS Education Workflow Engine
+<!-- ECO-SYS LICENSE BRANDING START -->
+<p align="center">
+  <a href="https://docs.github.com/en/site-policy"><img src="./public/assets/GIT.png"
+         alt="Git"
+         width="116"
+         height="61"
+         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.0661619230.com"><img src="./public/assets/LOGOO.png"
+         alt="ECO-SYS"
+         width="116"
+         height="116"
+         style="object-fit:scale-down; vertical-align:middle; margin:0px 0px;"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://opensource.org/licenses/MIT"><img src="./public/assets/MIT.png"
+         alt="MIT License"
+         width="116"
+         height="61"
+         style="object-fit:contain; vertical-align:middle; margin:12px 30px;"></a>
+</p>
 
-A dependency-free state machine for education enrollment, approval, and assessment. Explicit transitions prevent out-of-order decisions; a course assessment can open only after approval and all referenced prerequisite workflows have passed.
+# ECO-SYS | EDUCATION WORKFLOW ENGINE
 
-## Run locally
+### Education workflow engine 🎓 for guarded 📚 enrollment, approval 🔁 and assessment ⚙️ transitions, prerequisite 🧰 gates, and 🫘 audit history. 🐙 | ECO-SYS
 
-Requires Node.js 20 or newer.
+<p align="center">
+  <strong>EDUCATION WORKFLOW ENGINE | ECO-SYS Engineering | Open Collaboration</strong>
+</p>
 
-```sh
-npm ci
-npm test
-npm run lint
-npm run build
-npm start
+---
+
+## Project Overview
+
+**EDUCATION WORKFLOW ENGINE** is a repository in the broader ECO-SYS ecosystem.
+
+Education workflow engine 🎓 for guarded 📚 enrollment, approval 🔁 and assessment ⚙️ transitions, prerequisite 🧰 gates, and 🫘 audit history. 🐙 | ECO-SYS
+
+This repository is maintained as an independent, focused engineering project. It follows the ECO-SYS principles of modularity, interoperability, reliability, security, and responsible resource use.
+
+It also includes a standalone education workflow API for enrollment, approval, and assessment transitions. See the [API guide](docs/api.md) for setup and request details.
+
+---
+
+## Ecosystem
+
+ECO-SYS is a collection of interconnected applications, infrastructure components, developer tools, and research projects. This repository contributes a focused capability to that environment.
+
+- **Repository:** [simoouahbiGHALINOA/eco-education-workflow-engine](https://github.com/simoouahbiGHALINOA/eco-education-workflow-engine)
+- **Ecosystem:** [HYPERSCALE-ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+- **Official website:** [0661619230.com](https://www.0661619230.com/)
+
+---
+
+## Architecture Direction
+
+```mermaid
+flowchart LR
+  Source[Repository Source] --> Integration[Shared ECO-SYS Contracts]
+  Integration --> Services[Applications and Services]
+  Services --> Validation[Tests and Validation]
+  Validation --> Delivery[Documentation and Releases]
 ```
 
-The JSON API listens on `http://127.0.0.1:4173`. Set `PORT` to change the port and `ECO_DATA_DIR` to select the local state directory.
+The repository should be developed and reviewed against explicit contracts and verifiable behavior. Where integrations exist, they should remain documented, observable, and independently testable.
 
-## API
+---
 
-- `GET /health` — service status.
-- `GET /workflows` — list enrollment workflows.
-- `POST /workflows` — create a workflow with `id`, `learnerId`, `courseId`, and optional existing workflow IDs in `dependencies`.
-- `POST /workflows/{id}/transitions` — transition using one of `submit-enrollment`, `approve`, `reject`, `open-assessment`, `submit-assessment`, `pass-assessment`, or `fail-assessment`.
+## Repository Structure
 
-Example:
+Project-specific paths vary. The repository root and its project documentation are the authoritative guides to the current source, tests, configuration, scripts, and supporting assets.
 
-```sh
-curl -X POST http://127.0.0.1:4173/workflows \
-  -H 'content-type: application/json' \
-  -d '{"id":"learner-7-bio","learnerId":"learner-7","courseId":"biology-101"}'
-curl -X POST http://127.0.0.1:4173/workflows/learner-7-bio/transitions \
-  -H 'content-type: application/json' \
-  -d '{"action":"submit-enrollment"}'
+## Language metrics
+
+<!-- language-metrics:start -->
+| Language | Equal starter share | Measured source share | Files | File types | Starter |
+|----------|---------------------|-----------------------|-------|------------|---------|
+| 🦀 Rust | 12.5% | 1.2% | 1 | `.rs` | [Open](./starters/rust/README.md) |
+| 🐹 Go | 12.5% | 1.1% | 2 | `.go` | [Open](./starters/go/README.md) |
+| 🐍 Python | 12.5% | 2.5% | 4 | `.py` | [Open](./starters/python/README.md) |
+| 🔷 TypeScript | 12.5% | 33.8% | 18 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| ⚡ JavaScript | 12.5% | 31.5% | 10 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
+| 🗃️ SQL | 12.5% | 0.9% | 5 | `.sql` | [Open](./starters/sql/README.md) |
+| 🎨 CSS | 12.5% | 28.2% | 6 | `.css` | [Open](./starters/css/README.md) |
+| 🌐 HTML | 12.5% | 0.8% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
+<!-- language-metrics:end -->
+
+---
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/simoouahbiGHALINOA/eco-education-workflow-engine.git
+cd eco-education-workflow-engine
 ```
 
-## Model and boundaries
+Review the project configuration and documentation for the required runtime, dependencies, and validation commands.
 
-See [the architecture guide](docs/architecture.md) for the transition graph and dependency gate. State and timestamped history are atomically persisted as JSON. This is a single-process starter, not a production queue or student information system; identity, concurrent distributed writes, and external LMS integrations are out of scope.
+---
+
+## Development
+
+- Keep changes focused and compatible with the existing project structure.
+- Add or update tests for behavioral changes.
+- Do not commit secrets or environment-specific credentials.
+- Document public interfaces and operational requirements.
+- Preserve backward compatibility where practical.
+
+---
+
+## Contributing
+
+Contributions are welcome when they improve correctness, usability, maintainability, documentation, security, or interoperability.
+
+1. Create a focused branch.
+2. Implement and document the change.
+3. Run the relevant validation commands.
+4. Open a pull request with a clear technical summary.
+
+Please distinguish implemented behavior from proposed or experimental work.
+
+---
+
+## License
+
+See [LICENSE](LICENSE) for the repository's license terms.
+
+---
+
+<p align="center">
+  <strong>🌿 ECO-SYS — Build Independently. Integrate Intelligently. Scale Responsibly.</strong>
+</p>
