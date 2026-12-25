@@ -1,0 +1,22 @@
+[
+  {
+    "id": "w1",
+    "learnerId": "l1",
+    "courseId": "c1",
+    "dependencies": [],
+    "enrollment": "submitted",
+    "approval": "pending",
+    "assessment": "blocked",
+    "history": [
+      {
+        "action": "submit-enrollment",
+        "state": {
+          "enrollment": "submitted",
+          "approval": "pending",
+          "assessment": "blocked"
+        },
+        "at": "2026-12-23T18:59:04.822Z"
+      }
+    ]
+  }
+]
